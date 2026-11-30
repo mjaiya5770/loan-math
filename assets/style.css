@@ -1946,3 +1946,13 @@ html.nn-embed .hz-tbl{overflow-x:auto}
 .wz-step details{display:block}
 
 .wz-step[hidden]{display:none!important}
+
+/* HOUSE-ADS-BAR theme tokens (2026-11-30) — mapped from this site's own design tokens */
+:root {
+  --hab-bg: var(--offwhite);
+  --hab-fg: var(--text);
+  --hab-accent: var(--teal);
+  --hab-on-accent: #ffffff;
+  --hab-radius: var(--radius);
+  --hab-font: var(--font-sans);
+}

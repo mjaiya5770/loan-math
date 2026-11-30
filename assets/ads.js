@@ -6,6 +6,42 @@
 /* NN-ADS-V2: seats load one at a time (queue) so concurrent invokes cannot race on the shared atOptions global;
    the house fallback waits ~30s and never wipes a seat — a MutationObserver lets a late real iframe replace the promo. */
 (function () {
+  /* FLEET-SHELL-CONTRACT (2026-11-29, SITE-CONTRACT.md §2-§3): inside the
+     native Fleet Shell, web ad tags NEVER load — native AdMob is the only ad
+     stack. Detection = the contract signals (__NATIVE_SHELL__, the ShellAds
+     Capacitor plugin, the FleetShell UA token) plus the legacy Nov-10
+     Capacitor signal. In-shell: collapse every seat, define no loader, and
+     forward genuine calculation breaks to the native interstitial bridge,
+     fire-and-forget. In a browser this block is inert. */
+  (function (g) {
+    if (g.FleetShell) return;
+    function plugin() { var c = g.Capacitor; return (c && c.Plugins && c.Plugins.ShellAds) ? c.Plugins.ShellAds : null; }
+    function isShell() { return g.__NATIVE_SHELL__ === true || plugin() !== null || /FleetShell\/[0-9]/.test(g.navigator.userAgent || ''); }
+    g.FleetShell = {
+      version: '1.0.0', isShell: isShell,
+      requestInterstitial: function (reason) {
+        if (!isShell() || !plugin()) return Promise.resolve({ shown: false, reason: 'NOT_IN_SHELL' });
+        var exp = g.__SHELL__ && g.__SHELL__.siteOrigin;
+        if (exp && g.location && g.location.origin !== exp) return Promise.resolve({ shown: false, reason: 'ORIGIN_DENIED' });
+        return plugin().requestInterstitial({ reason: String(reason || '') }).then(function (r) { return { shown: !!(r && r.shown), reason: (r && r.reason) || 'NOT_READY' }; }).catch(function () { return { shown: false, reason: 'NOT_READY' }; });
+      },
+      getShellInfo: function () { if (!plugin()) return Promise.resolve({ nativeShell: isShell(), appId: null, shellVersion: null }); return plugin().getShellInfo().catch(function () { return { nativeShell: isShell(), appId: null, shellVersion: null }; }); }
+    };
+  })(window);
+  var FLEET_IN_SHELL = false;
+  try { FLEET_IN_SHELL = window.FleetShell.isShell() || !!window.Capacitor; } catch (e) { FLEET_IN_SHELL = false; }
+  if (FLEET_IN_SHELL) {
+    window.__nnShell = true;
+    try {
+      document.documentElement.classList.add('fleet-shell');
+      document.documentElement.classList.add('nn-shell');
+      var st = document.createElement('style');
+      st.textContent = 'html.fleet-shell .nn-ad,html.fleet-shell .nn-house,html.fleet-shell .nn-modal-overlay{display:none!important}';
+      (document.head || document.documentElement).appendChild(st);
+      document.addEventListener('nn:calculated', function () { try { window.FleetShell.requestInterstitial('after-calculation'); } catch (e) {} });
+    } catch (e) {}
+    return; /* FLEET-SHELL-GATE: all web ad layers stay OFF in the shell */
+  }
   if (/[?&]embed=1(&|$)/.test(window.location.search)) return; /* NN-EMBED: ads off inside embeds */
   /* NN-MODAL-V2: every seat load — page queue and modal alike — goes through
      ONE serialized lock, so two invokes can never race on the atOptions
