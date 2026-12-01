@@ -494,18 +494,7 @@
     }
     return !!document.querySelector('.stat-grid');
   }
-  function nnSiteAdKey(kind) {
-    /* NN-MODAL-FIT2: for the 300x250 key, match the seat by its STATIC size
-       attributes (data-w/data-h exist in markup only on the genuine fixed
-       300x250 seats). NEVER match on [data-key] alone: ads.js pick() writes a
-       runtime data-key (the 728x90 key on desktop, 320x50 on mobile) onto the
-       responsive top seat — which precedes the 300 seats in DOM order — so a
-       [data-key] query captured the LEADERBOARD key and the modal seat filled
-       with a 728-wide creative that clipped at the right edge (live, Nov 6). */
-    var seat = document.querySelector(kind === '300' ? '.nn-ad[data-w="300"][data-h="250"]' : '.nn-ad[data-k728]');
-    if (!seat) return '';
-    return kind === '300' ? (seat.getAttribute('data-key') || '') : (seat.getAttribute('data-k728') || '');
-  }
+  function nnSiteAdKey(kind) { return ''; } /* NN-ADSENSE-ONLY (2026-12-01): network seat keys removed fleet-wide; the modal seat runs on its AdSense prime slot + house floor. Key derivation from page markup is deleted. */
   function nnTrackEvt(type) {
     try { if (typeof window.__nnTrack === 'function') window.__nnTrack(type); } catch (e) {}
   }
