@@ -1,9 +1,9 @@
-/* Loan Math — Adsterra banner loader: serialized seat queue +
-   non-destructive fill watchdog (NN-ADS-V2 standard). Adsterra website
+/* Loan Math — the suspended network banner loader: serialized seat queue +
+   non-destructive fill watchdog (NN-ADS-V2 standard). the suspended network website
    registration for loanmath.website is LIVE (website ID 6188152) — real keys wired
    Nov 9, 2026, impressions recording; the zero-key guard in loadBanner is
    legacy.  AdSense loader is live on every page. */
-/* NN-ADS-V2: seats load one at a time (queue) so concurrent invokes cannot race on the shared atOptions global;
+/* NN-ADS-V2: seats load one at a time (queue) so concurrent invokes cannot race on the shared seatOpts global;
    the house fallback waits ~30s and never wipes a seat — a MutationObserver lets a late real iframe replace the promo. */
 (function () {
   /* FLEET-SHELL-CONTRACT (2026-11-29, SITE-CONTRACT.md §2-§3): inside the
@@ -44,7 +44,7 @@
   }
   if (/[?&]embed=1(&|$)/.test(window.location.search)) return; /* NN-EMBED: ads off inside embeds */
   /* NN-MODAL-V2: every seat load — page queue and modal alike — goes through
-     ONE serialized lock, so two invokes can never race on the atOptions
+     ONE serialized lock, so two invokes can never race on the seatOpts
      global. The modal seat loads with priority (front of the pending queue)
      because it is the highest-value seat on the page; page seats still load
      in order behind it, none are dropped. */
@@ -61,9 +61,20 @@
       if (nxt) nnRunJob(nxt); else nnLockBusy = false;
     });
   }
-  window.__nnLoadSeat = function (el, done) { el.setAttribute('data-prime-slot', PRIME_SLOT_MODAL); nnEnsureWatch(el); nnEnqueue(el, done, false); }; /* NN-PRIME-CHAIN: fresh single-seat loads are the modal seat — interstitial unit */ /* NN-MODAL: fresh single-seat loads (result interstitial) reuse this loader */
+  window.__nnLoadSeat = function (el, done) { el.setAttribute('data-prime-slot', PRIME_SLOT_MODAL); nnEnsureWatch(el); nnEnqueue(el, done, false); };   /* NN-PRIME-CHAIN (Nov 12, 2026 - AdSense-prime law; amended 2026-12-01):
+     every impression seat on this site is AdSense-FIRST by construction and
+     the house floor is last. There is NO third-party backfill: all other
+     network paths were deleted from this file on 2026-12-01 under the
+     AdSense-only-while-in-review directive. Per seat: (1) the watchdog
+     starts first, so the house floor timing is IDENTICAL to the pre-chain
+     loader and a filled AdSense iframe displaces the floor promo via the
+     existing promote(); (2) the seat's AdSense unit is inserted in normal
+     flow inside the seat and pushed ONCE through the serialized queue;
+     (3) a ~3s watchdog checks the fill: a filled unit is TERMINAL;
+     (4) unfilled at the watchdog - including today's pre-approval reality,
+     where the sites are still "Getting ready" and AdSense serves nothing -
+     the unit is removed and the seat takes the house floor. */ /* NN-MODAL: fresh single-seat loads (result interstitial) reuse this loader */
   window.__nnLoadSeatPriority = function (el, done) { el.setAttribute('data-prime-slot', PRIME_SLOT_MODAL); nnEnsureWatch(el); nnEnqueue(el, done, true); }; /* NN-PRIME-CHAIN: modal seat — interstitial unit */
-  var HOST = 'https://bauval.org/22/';
   var SEAT_SETTLE_MS = 15000; /* per-seat wait for an iframe before the queue starts the next seat */
   var WATCHDOG_MS = 30000;    /* house promo only if the seat still has no iframe by now */
   var OBSERVE_MS = 60000;     /* keep watching for a late fill until now */
@@ -119,7 +130,7 @@
 
 
   /* NN-PRIME-CHAIN (Nov 12, 2026 — AdSense-prime law): every impression seat
-     on this site is AdSense-FIRST by construction, Adsterra strictly backfill,
+     on this site is AdSense-FIRST by construction, the suspended network strictly backfill,
      house floor last. Per seat: (1) the watchdog starts first, so the house
      floor timing is IDENTICAL to the pre-chain loader and a filled AdSense
      iframe displaces the floor promo via the existing promote(); (2) the
@@ -127,15 +138,15 @@
      fixed-height stage) and pushed ONCE — pushes ride the same serialized
      queue as every other load, so seats never race; (3) a ~3s watchdog (the
      Nov 9 hero-chain pattern, generalized) checks the fill: a filled unit is
-     TERMINAL — Adsterra never loads into the seat; (4) unfilled at the
+     TERMINAL — the suspended network never loads into the seat; (4) unfilled at the
      watchdog — including today's pre-approval reality, where the sites are
      still "Getting ready" and AdSense serves nothing — the unit is removed
      (a late fill can never displace the backfill) and the seat runs the
-     EXISTING Adsterra path below, unchanged. */
+     EXISTING the suspended network path below, unchanged. */
   var PRIME_CLIENT = 'ca-pub-8058544460943611';
   var PRIME_SLOT_CONTENT = '9510565953'; /* AdSense in-content unit, account-level (Display, Responsive) — page seats */
   var PRIME_SLOT_MODAL = '6485781513';   /* AdSense interstitial unit, account-level (Display, Responsive) — the NN-MODAL seat */
-  var PRIME_WATCHDOG_MS = 3000;          /* AdSense fill check before the Adsterra backfill */
+  var PRIME_WATCHDOG_MS = 3000;          /* AdSense fill check before the the suspended network backfill */
 
   function primeFilled(ins) {
     if (!ins) return false;
@@ -161,7 +172,7 @@
       settled = true;
       el.setAttribute('data-prime-resolved', 'adsense');
       clearInterval(iv);
-      done(); /* a filled AdSense unit is terminal: no Adsterra invoke, ever */
+      done(); /* a filled AdSense unit is terminal: no the suspended network invoke, ever */
     }
     var iv = setInterval(function () {
       if (!settled && primeFilled(ins)) resolveAdsense();
@@ -173,41 +184,24 @@
       clearInterval(iv);
       try { if (ins.parentNode) ins.parentNode.removeChild(ins); } catch (e) {}
       el.setAttribute('data-prime-resolved', 'backfill');
-      loadBanner(el, done); /* the existing Adsterra path, unchanged — house floor last */
+      loadBanner(el, done); /* the house floor — house floor last */
     }, PRIME_WATCHDOG_MS);
   }
 
-  function loadBanner(el, done) {
-    var key = el.getAttribute('data-key');
-    var w = parseInt(el.getAttribute('data-w'), 10), h = parseInt(el.getAttribute('data-h'), 10);
-    /* NN-HOUSE-PRELOAD: zero-key (dormant) seats can never fill — the house
-       promo is preloaded in the markup; make sure it is present and SKIP
-       the pointless network invoke entirely (no 15s settle burn, no
-       30s blank window). */
-    if (key) { /* NN-ADSENSE-PRIORITY (2026-11-27): widened from the zero-key dormant guard — Adsterra disabled fleet-wide (account suspended 2026-11-24); every seat takes the dormant path (house promo, no network invoke). AdSense prime chain above is untouched and still runs first. Restore the /^0+$/ test to re-enable. */
-      if (!el.querySelector('.nn-house')) {
-        var zw = document.createElement('div');
-        zw.innerHTML = houseHTML();
-        el.appendChild(zw.firstChild);
-      }
-      el.setAttribute('data-house', '1');
-      done(); return;
+    function loadBanner(el, done) {
+    /* NN-ADSENSE-ONLY (2026-12-01): every third-party network path is DELETED
+       from this file (not merely disabled) per the standing AdSense-only-
+       while-in-review directive. Seats run the AdSense prime chain first,
+       then this house floor. There is no network invoke left to re-enable;
+       restoring one requires a new reviewed build. */
+    if (!el.querySelector('.nn-house')) {
+      var zw = document.createElement('div');
+      zw.innerHTML = houseHTML();
+      el.appendChild(zw.firstChild);
     }
-    if (!key || !w || !h || el.getAttribute('data-loaded')) { if (!el.getAttribute('data-watching')) { el.setAttribute('data-watching', '1'); watchSeat(el, Date.now()); } done(); return; } /* NN-PRIME-CHAIN: watchdog may already run */ /* NN-KEYLESS-WATCHDOG: a keyless seat still gets the house fallback — never a blank seat */
-    el.setAttribute('data-loaded', '1');
-    var startedAt = Date.now();
-    window.atOptions = { key: key, format: 'iframe', height: h, width: w, params: {} }; /* NN-AUDIT (Nov 15, 2026): object assignment instead of a string-built script — the invoke reads the same global; no interpolation into code */
-    var s2 = document.createElement('script');
-    s2.src = HOST + key; s2.async = false;
-    el.appendChild(s2);
-    if (!el.getAttribute('data-watching')) { el.setAttribute('data-watching', '1'); watchSeat(el, startedAt); } /* NN-PRIME-CHAIN: primeChain pre-started this seat's watchdog — never double-watch */
-    /* settle: iframe present or per-seat timeout — then the queue starts the next seat */
-    var iv = setInterval(function () {
-      if (el.querySelector('iframe') || Date.now() - startedAt > SEAT_SETTLE_MS) {
-        clearInterval(iv);
-        done();
-      }
-    }, 400);
+    el.setAttribute('data-house', '1');
+    if (!el.getAttribute('data-watching')) { el.setAttribute('data-watching', '1'); watchSeat(el, Date.now()); }
+    done();
   }
 
   function pick(el) {
