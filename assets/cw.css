@@ -1,0 +1,98 @@
+/* cw.css — Monster Calculator v2 canonical wizard styles.
+   Per-site skinning ONLY via the CSS variables below (set on :root or .cw by the site skin).
+   Structure is identical on every site; only variable values change. */
+:root{
+  --cw-accent:#175cd3;
+  --cw-accent-ink:#ffffff;
+  --cw-ink:#16233a;
+  --cw-muted:#5b6b82;
+  --cw-bg:#ffffff;
+  --cw-card:#ffffff;
+  --cw-soft:#eef3fa;
+  --cw-border:#d5dde8;
+  --cw-good:#0e7a3d;
+  --cw-bad:#c22727;
+  --cw-radius:14px;
+  --cw-font:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--cw-bg);color:var(--cw-ink);font-family:var(--cw-font);-webkit-text-size-adjust:100%}
+.cw{max-width:560px;margin:0 auto;padding:14px 14px 20px;background:var(--cw-card)}
+.cw [hidden]{display:none!important}
+.cw-standalone-head h1{font-size:1.35rem;margin:2px 0 4px;line-height:1.25}
+.cw-standalone-head p{color:var(--cw-muted);margin:0 0 6px;font-size:.95rem;line-height:1.45}
+.cw-embed .cw-standalone-head{display:none}
+
+/* runtime chrome: progress header + nav */
+.cw-top{margin:8px 0 14px}
+.cw-steptitle{font-weight:700;font-size:1.06rem;line-height:1.3}
+.cw-count{color:var(--cw-muted);font-size:.82rem;margin-top:2px}
+.cw-bar{height:8px;background:var(--cw-soft);border-radius:99px;margin-top:8px;overflow:hidden}
+.cw-bar>span{display:block;height:100%;background:var(--cw-accent);border-radius:99px;transition:width .25s ease}
+.cw-nav{display:flex;gap:10px;margin-top:18px}
+.cw-nav button{flex:1;min-height:52px;border-radius:var(--cw-radius);border:1px solid var(--cw-border);
+  background:var(--cw-card);color:var(--cw-ink);font:600 1rem var(--cw-font);cursor:pointer;padding:10px}
+.cw-nav .cw-next{background:var(--cw-accent);border-color:var(--cw-accent);color:var(--cw-accent-ink)}
+.cw-nav button:active{transform:translateY(1px)}
+.cw-nav button[disabled]{opacity:.45;cursor:default}
+.cw-error{display:none;color:var(--cw-bad);font-size:.9rem;margin-top:12px;line-height:1.4}
+.cw-error.on{display:block}
+
+/* steps + fields */
+.cw-step{margin:0}
+.cw-q{font-size:1.02rem;font-weight:600;margin:0 0 10px;line-height:1.35}
+.cw-hint{color:var(--cw-muted);font-size:.88rem;margin:6px 0 10px;line-height:1.45}
+.cw-field{margin:0 0 14px}
+.cw-field label{display:block;font-weight:600;font-size:.95rem;margin:0 0 6px;line-height:1.3}
+.cw-field input:not(.cw-source),.cw-field select:not(.cw-source){width:100%;min-height:50px;padding:10px 12px;font:400 1rem var(--cw-font);
+  color:var(--cw-ink);background:#fff;border:1.5px solid var(--cw-border);border-radius:10px;appearance:none}
+.cw-field input:focus,.cw-field select:focus{outline:2px solid var(--cw-accent);outline-offset:1px;border-color:var(--cw-accent)}
+.cw-field .cw-bad{border-color:var(--cw-bad)!important;outline-color:var(--cw-bad)!important}
+.cw-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:380px){.cw-2col{grid-template-columns:1fr}}
+/* segmented control (bound by cw.js to a hidden source select/input via data-cw-seg) */
+.cw-seg{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.cw-seg button{flex:1 1 auto;min-height:48px;padding:9px 12px;border-radius:10px;cursor:pointer;
+  border:1.5px solid var(--cw-border);background:#fff;color:var(--cw-ink);font:600 .98rem var(--cw-font)}
+.cw-seg button.on{background:var(--cw-accent);border-color:var(--cw-accent);color:var(--cw-accent-ink)}
+.cw-seg.cw-seg-list{flex-direction:column}
+.cw-seg.cw-seg-list button{text-align:left;flex:0 0 auto}
+/* hidden source element behind a segmented control. Every geometry property is
+   !important: the .cw-field select rule below has higher specificity (0,1,1 vs
+   0,1,0), and when this element sat inside a .cw-field it computed to
+   width:100% + min-height:50px — a viewport-wide box at its static position
+   inside the centered .cw, overflowing the embed frame (mortgage steps 1–2
+   scrollbars, device gate round 1). */
+.cw-source{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;border:0!important;opacity:0;pointer-events:none;overflow:hidden}
+
+/* results */
+.cw-rlabel{color:var(--cw-muted);font-size:.9rem}
+.cw-big{font-size:2rem;font-weight:800;line-height:1.15;margin:2px 0 6px;word-break:break-word}
+.cw-verdict{font-weight:600;font-size:1rem;line-height:1.5;margin:4px 0 10px}
+.cw table{width:100%;border-collapse:collapse;font-size:.96rem}
+.cw table td{padding:8px 6px;border-bottom:1px solid var(--cw-border);vertical-align:top;line-height:1.4}
+.cw table td:last-child{text-align:right;font-weight:700;white-space:nowrap}
+.cw table tr:last-child td{border-bottom:none}
+.cw-note{color:var(--cw-muted);font-size:.88rem;line-height:1.5;margin-top:10px}
+/* composition bar */
+.cw-comp{display:flex;height:16px;border-radius:8px;overflow:hidden;margin:12px 0 8px;background:var(--cw-soft)}
+.cw-comp>span{display:block;height:100%}
+.cw-comp-leg{font-size:.9rem}
+.cw-comp-leg .cw-leg-row{display:flex;align-items:center;gap:8px;padding:3px 0;line-height:1.35}
+.cw-dot{width:11px;height:11px;border-radius:3px;flex:0 0 auto}
+.cw-leg-label{color:var(--cw-muted)}
+.cw-comp-leg strong{margin-left:auto;font-weight:700}
+.s-a{background:#2f7fd0}.s-b{background:#e8a33d}.s-c{background:#37a06b}.s-d{background:#8a6fd6}.s-e{background:#d05a7a}
+/* schedule (amortization) */
+.cw details{margin-top:14px}
+.cw summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.cw-schedwrap{overflow:auto;max-height:480px;border:1px solid var(--cw-border);border-radius:10px}
+.cw-schedwrap table{font-size:.88rem}
+.cw-schedwrap td:last-child{font-weight:400}
+.cw-schedwrap th{padding:8px;text-align:left;border-bottom:1px solid var(--cw-border)}
+.cw-viewseg{display:flex;gap:8px;margin:10px 0}
+.cw-viewseg button{flex:1;min-height:44px;border-radius:10px;border:1.5px solid var(--cw-border);background:#fff;font:600 .95rem var(--cw-font);cursor:pointer;color:var(--cw-ink)}
+.cw-viewseg button.on{background:var(--cw-accent);border-color:var(--cw-accent);color:var(--cw-accent-ink)}
+.cw-shop{margin:12px 0 0;padding-left:20px;line-height:1.7;color:var(--cw-ink);font-size:.95rem}
+@media print{.cw-nav,.cw-top{display:none}}
