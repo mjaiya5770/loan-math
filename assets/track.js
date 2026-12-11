@@ -77,3 +77,94 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(function () {});
   });
 }
+
+/* UNIVERSAL SEARCH (2026-12-11) — one sticky search bar on every page of
+   every fleet site, searching the whole 1,900+ tool catalogue through the
+   Directory API's universal endpoint. Appended to track.js (the one script
+   every page class loads). Skips embeds, iframes and the native app shell. */
+(function(){
+  if (window.__UNI_SEARCH__) return; window.__UNI_SEARCH__ = 1;
+  try {
+    if (window.self !== window.top) return;
+    if (/[?&]embed=1(&|$)/.test(location.search)) return;
+    if (document.documentElement.classList.contains('nn-embed')) return;
+    if (window.__NATIVE_SHELL__ || /FleetShell\/[0-9]/.test(navigator.userAgent || '')) return;
+  } catch (e) { return; }
+  function init() {
+    if (document.getElementById('uniSearch')) return;
+    document.documentElement.classList.add('uni-on');
+    var bar = document.createElement('div');
+    bar.className = 'uni-search'; bar.id = 'uniSearch';
+    bar.innerHTML = '<form class="uni-form" role="search" autocomplete="off">'
+      + '<span class="uni-ico" aria-hidden="true">\uD83D\uDD0D</span>'
+      + '<input class="uni-input" type="search" inputmode="search" placeholder="Search all calculators\u2026" aria-label="Search all calculators">'
+      + '<div class="uni-results" hidden></div></form>';
+    document.body.insertBefore(bar, document.body.firstChild);
+    var input = bar.querySelector('.uni-input'),
+        box = bar.querySelector('.uni-results'),
+        form = bar.querySelector('.uni-form'),
+        active = -1, links = [], timer = null, lastQ = '';
+    var POPULAR = [['Mortgage Calculator', 'mortgage-calculator'], ['Tax Return Estimator', 'tax-return-estimator'],
+      ['Percentage Calculator', 'percentage-calculator'], ['BMI Calculator', 'bmi-calculator'],
+      ['Compound Interest Calculator', 'compound-interest-calculator'], ['Paycheck Calculator', 'paycheck-calculator']];
+    function siteName(s) { return s.replace(/\.(website|org|net|site)$/, '').replace(/-/g, ' '); }
+    function showPopular() {
+      active = -1; links = [];
+      box.innerHTML = '<div class="uni-pop-label">Popular right now</div>';
+      POPULAR.forEach(function(p) {
+        var a = document.createElement('a');
+        a.href = 'https://' + location.hostname + '/tools/' + p[1] + '.html';
+        a.innerHTML = '';
+        a.appendChild(document.createTextNode(p[0]));
+        var s = document.createElement('span'); s.textContent = 'Open the tool'; a.appendChild(s);
+        box.appendChild(a); links.push(a);
+      });
+      box.hidden = false;
+    }
+    function render(tools, q) {
+      active = -1; links = [];
+      if (!tools.length) {
+        box.innerHTML = '<div class="uni-none">No matches for \u201C' + q.replace(/</g, '') + '\u201D \u2014 try a shorter word.</div>';
+        box.hidden = false; return;
+      }
+      box.innerHTML = '';
+      tools.forEach(function(t) {
+        var a = document.createElement('a');
+        a.href = t.url;
+        a.appendChild(document.createTextNode(t.name));
+        var s = document.createElement('span');
+        s.textContent = (t.description || '') + '  \u00B7  ' + siteName(t.site);
+        a.appendChild(s);
+        box.appendChild(a); links.push(a);
+      });
+      box.hidden = false;
+    }
+    function run() {
+      var q = input.value.trim();
+      lastQ = q;
+      if (q.length < 2) { if (document.activeElement === input && q.length === 0) showPopular(); else { box.hidden = true; } return; }
+      fetch('https://api.aisearcher.net/mc-dir-api/v1/all/search?q=' + encodeURIComponent(q))
+        .then(function(r) { return r.json(); })
+        .then(function(d) { if (input.value.trim() === lastQ) render(d.tools || [], q); })
+        .catch(function() { box.hidden = true; });
+    }
+    input.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(run, 130); });
+    input.addEventListener('focus', function() { if (!input.value.trim()) showPopular(); });
+    input.addEventListener('keydown', function(e) {
+      if (box.hidden || !links.length) return;
+      if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, links.length - 1); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); }
+      else if (e.key === 'Escape') { box.hidden = true; return; }
+      else return;
+      links.forEach(function(a, j) { a.classList.toggle('is-active', j === active); });
+    });
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var target = (active >= 0 && links[active]) ? links[active] : links[0];
+      if (target) location.href = target.href;
+    });
+    document.addEventListener('click', function(e) { if (!bar.contains(e.target)) box.hidden = true; });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

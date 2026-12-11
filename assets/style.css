@@ -2156,3 +2156,109 @@ body {
   margin-left: auto;
 }
 .mc-hide { display: none !important; }
+
+/* ============================================================
+   GLASS TECH v3 — COMPLETE MAKEOVER (2026-12-11)
+   Deeper than a layer: every surface glass, the universal
+   sticky search on all pages, device-optimization guards.
+   ============================================================ */
+/* --- universal sticky search bar --- */
+.uni-search {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: center;
+  padding: 7px 12px;
+  background: color-mix(in srgb, var(--teal-darker) 88%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+  border-bottom: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.55);
+}
+html.uni-on body { padding-top: 52px; }
+html.uni-on .site-header { top: 52px; }
+.uni-form { position: relative; width: min(720px, 100%); display: flex; align-items: center; }
+.uni-ico { position: absolute; left: 14px; font-size: 0.95rem; opacity: 0.85; pointer-events: none; }
+.uni-input {
+  width: 100%; min-height: 38px; border-radius: 999px;
+  padding: 8px 16px 8px 40px; font-size: 16px; color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.uni-input::placeholder { color: rgba(255, 255, 255, 0.66); }
+.uni-input:focus { outline: none; border-color: var(--gold); box-shadow: var(--focus-ring); background: rgba(255, 255, 255, 0.18); }
+.uni-results {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+  background: color-mix(in srgb, var(--teal-darker) 94%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 16px; box-shadow: 0 24px 48px -16px rgba(0, 0, 0, 0.6);
+  overflow: hidden; max-height: min(70vh, 480px); overflow-y: auto;
+}
+.uni-results a {
+  display: block; padding: 11px 16px; color: #fff; text-decoration: none;
+  font-weight: 600; font-size: 0.98rem; border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.uni-results a span { display: block; font-weight: 400; font-size: 0.82rem; color: rgba(255, 255, 255, 0.66); margin-top: 2px; }
+.uni-results a:hover, .uni-results a.is-active { background: rgba(255, 255, 255, 0.12); }
+.uni-pop-label, .uni-none { padding: 10px 16px; font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gold); }
+.uni-none { text-transform: none; letter-spacing: 0; color: rgba(255, 255, 255, 0.8); font-size: 0.9rem; }
+/* the homepage mini bar is superseded by the universal bar */
+.mc-sticky-search { display: none !important; }
+/* --- every surface glass --- */
+.card, .nn-calc-card, .tool-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(255, 255, 255, 0.55));
+}
+.lib-subnav {
+  background: color-mix(in srgb, var(--offwhite) 82%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+}
+.lib-subnav a, .cat-pill, .pill {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+input, select, textarea {
+  border-radius: 10px;
+}
+.results table tr td { padding-top: 7px; padding-bottom: 7px; }
+.site-footer {
+  background: linear-gradient(160deg, var(--teal-dark), var(--teal-darker));
+  border-top: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+}
+/* --- all-devices optimization guards --- */
+html { overflow-x: clip; }
+img, iframe, video, table { max-width: 100%; }
+.nn-ad { max-width: 100%; overflow: hidden; }
+.site-header nav a, .lib-subnav a { min-height: 44px; display: inline-flex; align-items: center; }
+.tool-title { font-size: clamp(1.7rem, 4.5vw, 2.6rem); }
+h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
+@media (max-width: 480px) {
+  .uni-search { padding: 6px 8px; }
+  html.uni-on body { padding-top: 50px; }
+  html.uni-on .site-header { top: 50px; }
+  .card, .nn-calc-card { border-radius: 16px; }
+}
+
+/* --- v3.1 fixes from rendered QA (2026-12-11) --- */
+/* the header carries z-index 900: the universal bar must sit above it or
+   the results dropdown hides behind the header */
+.uni-search { z-index: 3000; }
+/* results must read solid: page text was bleeding through at 94% */
+.uni-results {
+  background: color-mix(in srgb, var(--teal-darker) 97%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+/* house promo box: max-height 120px clipped its second line at phone width */
+.nn-house { max-height: none; }
+
+/* --- v3.2 (2026-12-11): results panel goes fully opaque ---
+   97% translucency still ghosted bold hero text through the blur.
+   The panel keeps the glass look via gradient + border + shadow;
+   the bar itself stays translucent glass. */
+.uni-results {
+  background: linear-gradient(165deg, var(--teal-dark), var(--teal-darker));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
