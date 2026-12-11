@@ -2262,3 +2262,10 @@ h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
+
+/* --- v3.3 (2026-12-11): hero eyebrow stays on one line at every width
+   (an old inline style forced wrapping; nowrap + small-phone scale) --- */
+.hero-eyebrow { white-space: nowrap !important; }
+@media (max-width: 480px) {
+  .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0.03em; }
+}

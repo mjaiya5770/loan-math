@@ -78,6 +78,7 @@ if ('serviceWorker' in navigator) {
   });
 }
 
+
 /* UNIVERSAL SEARCH (2026-12-11) — one sticky search bar on every page of
    every fleet site, searching the whole 1,900+ tool catalogue through the
    Directory API's universal endpoint. Appended to track.js (the one script
@@ -151,10 +152,11 @@ if ('serviceWorker' in navigator) {
     input.addEventListener('input', function() { clearTimeout(timer); timer = setTimeout(run, 130); });
     input.addEventListener('focus', function() { if (!input.value.trim()) showPopular(); });
     input.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') { box.hidden = true; input.blur(); return; }
       if (box.hidden || !links.length) return;
       if (e.key === 'ArrowDown') { e.preventDefault(); active = Math.min(active + 1, links.length - 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); active = Math.max(active - 1, 0); }
-      else if (e.key === 'Escape') { box.hidden = true; return; }
+      else if (e.key === 'Escape') { box.hidden = true; input.blur(); return; }
       else return;
       links.forEach(function(a, j) { a.classList.toggle('is-active', j === active); });
     });
