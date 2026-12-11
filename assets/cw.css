@@ -96,3 +96,97 @@ body{background:var(--cw-bg);color:var(--cw-ink);font-family:var(--cw-font);-web
 .cw-viewseg button.on{background:var(--cw-accent);border-color:var(--cw-accent);color:var(--cw-accent-ink)}
 .cw-shop{margin:12px 0 0;padding-left:20px;line-height:1.7;color:var(--cw-ink);font-size:.95rem}
 @media print{.cw-nav,.cw-top{display:none}}
+
+/* ============================================================
+   WIZARD GLASS — fleet makeover layer for cw.css (2026-12-11)
+   Scoped to .cw so it can only touch wizard surfaces.
+   UX: larger targets, clearer progress, calmer errors, and a
+   results moment worth the steps it took to get there.
+   ============================================================ */
+.cw {
+  background: rgba(255, 255, 255, 0.68);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  backdrop-filter: blur(14px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  outline: 1px solid rgba(20, 30, 60, 0.10);
+  border-radius: 22px;
+  box-shadow: 0 18px 44px -18px rgba(10, 20, 50, 0.28), 0 2px 8px rgba(10, 20, 50, 0.06);
+  padding: 26px 24px;
+}
+.cw-bar {
+  height: 8px; border-radius: 99px;
+  background: rgba(20, 30, 60, 0.10);
+  overflow: hidden;
+}
+.cw-bar > i, .cw-bar-fill {
+  background: linear-gradient(90deg, #12836f, #f5a623);
+  border-radius: 99px;
+  transition: width 380ms cubic-bezier(0.22, 0.61, 0.21, 1);
+}
+.cw-dot {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid rgba(20, 30, 60, 0.18);
+  background: rgba(255, 255, 255, 0.85);
+  font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.cw-dot.on, .cw-dot.active {
+  background: linear-gradient(135deg, #12836f, #0a4742);
+  border-color: transparent; color: #fff;
+  box-shadow: 0 6px 16px -6px rgba(10, 71, 66, 0.6);
+}
+.cw-dot.done {
+  background: rgba(18, 131, 111, 0.14); border-color: rgba(18, 131, 111, 0.45);
+  color: #0a4742;
+}
+.cw-q { font-size: 1.28rem; line-height: 1.35; letter-spacing: -0.01em; }
+.cw-hint { font-size: 0.94rem; opacity: 0.78; }
+.cw-field input, .cw-field select, .cw-field textarea, .cw input, .cw select {
+  min-height: 52px; font-size: 1.05rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(20, 30, 60, 0.16);
+  padding: 10px 14px;
+}
+.cw-field input:focus, .cw-field select:focus, .cw input:focus, .cw select:focus {
+  outline: none; border-color: rgba(245, 166, 35, 0.7);
+  box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.35);
+}
+.cw-seg button, .cw-seg label {
+  min-height: 48px; padding: 10px 16px; border-radius: 12px;
+  font-size: 1rem;
+}
+.cw-nav { gap: 12px; margin-top: 22px; }
+.cw-nav button, .cw .btn, .cw button.cw-next, .cw button.cw-back {
+  min-height: 52px; padding: 12px 26px; border-radius: 14px;
+  font-size: 1.02rem; font-weight: 700;
+}
+.cw-nav .cw-next, .cw button.cw-next {
+  background: linear-gradient(135deg, #12836f, #0a4742);
+  color: #fff; border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 22px -10px rgba(10, 71, 66, 0.65);
+}
+.cw-error {
+  background: rgba(179, 84, 30, 0.10);
+  border: 1px solid rgba(179, 84, 30, 0.35);
+  border-radius: 12px; padding: 10px 14px;
+  font-size: 0.95rem;
+}
+.cw-big {
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  letter-spacing: -0.02em;
+  background: linear-gradient(92deg, #0a4742 15%, #12836f 60%, #b97e10 105%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.cw-comp, .cw-schedwrap {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  outline: 1px solid rgba(20, 30, 60, 0.08);
+  border-radius: 16px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .cw { animation: cwIn 380ms cubic-bezier(0.22, 0.61, 0.21, 1); }
+  @keyframes cwIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  .cw-dot { transition: all 220ms ease; }
+}
