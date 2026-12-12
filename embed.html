@@ -107,6 +107,8 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
     <h2>1 · Pick a calculator</h2>
     <div class="row">
       <div class="field"><label for="nnEmbedTool">Calculator</label><select id="nnEmbedTool">
+                <option value="adsense-calculator">AdSense Earnings Calculator</option>
+        <option value="affiliate-earnings-calculator">Affiliate Earnings Calculator</option>
         <option value="age-calculator">Age Calculator</option>
         <option value="ai-job-risk-calculator">AI Job Risk Calculator</option>
         <option value="amortization-calculator">Amortization Calculator</option>
@@ -127,6 +129,7 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="cabinet-door-calculator">Cabinet Door Calculator</option>
         <option value="calorie-calculator">Calorie Calculator</option>
         <option value="cap-rate-calculator">Cap Rate Calculator</option>
+        <option value="capital-gains-tax-calculator">Capital Gains Tax Calculator</option>
         <option value="car-loan-calculator">Car Loan Calculator</option>
         <option value="car-total-cost-of-ownership-calculator">Car Total Cost of Ownership Calculator</option>
         <option value="carpet-estimator">Carpet Estimator</option>
@@ -143,6 +146,8 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="concrete-calculator">Concrete Calculator</option>
         <option value="concrete-mix-estimator">Concrete Mix Estimator</option>
         <option value="countertop-estimator">Countertop Estimator</option>
+        <option value="cpc-calculator">CPC Calculator</option>
+        <option value="cpm-calculator">CPM Calculator</option>
         <option value="credit-card-payoff-calculator">Credit Card Payoff Calculator</option>
         <option value="currency-converter">Currency Converter</option>
         <option value="date-calculator">Date Calculator</option>
@@ -170,11 +175,6 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="flooring-calculator">Flooring Calculator</option>
         <option value="fraction-calculator">Fraction Calculator</option>
         <option value="framing-estimator">Framing Estimator</option>
-        <option value="invoice-generator">Free Invoice Generator (Printable)</option>
-        <option value="password-generator">Free Password Generator</option>
-        <option value="rental-property-analyzer">Free Rental Property Analyzer</option>
-        <option value="tip-calculator">Free Tip Calculator</option>
-        <option value="word-counter">Free Word Counter</option>
         <option value="freelance-rate-calculator">Freelance Hourly Rate Calculator</option>
         <option value="french-drain-estimator">French Drain Estimator</option>
         <option value="generator-sizing-calculator">Generator Sizing Calculator</option>
@@ -193,8 +193,10 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="house-building-cost-estimator">House Building Cost Estimator</option>
         <option value="house-cleaning-cost-estimator">House Cleaning Cost Estimator</option>
         <option value="hvac-cost-estimator">HVAC Cost Estimator</option>
+        <option value="income-tax-calculator">Income Tax Calculator</option>
         <option value="inflation-calculator">Inflation Calculator</option>
         <option value="insulation-estimator">Insulation Estimator</option>
+        <option value="invoice-generator">Free Invoice Generator (Printable)</option>
         <option value="kitchen-remodel-estimator">Kitchen Remodel Estimator</option>
         <option value="lawn-care-cost-estimator">Lawn Care Cost Estimator</option>
         <option value="lease-break-calculator">Lease Break Calculator</option>
@@ -207,7 +209,6 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="mileage-deduction-calculator">Mileage Deduction Calculator (2026)</option>
         <option value="mortgage-calculator">Mortgage Payment Calculator</option>
         <option value="mortgage-payoff-calculator">Mortgage Payoff Calculator</option>
-        <option value="refinance-calculator">Mortgage Refinance Calculator</option>
         <option value="moving-box-calculator">Moving Box Calculator</option>
         <option value="moving-cost-estimator">Moving Cost Estimator</option>
         <option value="mulch-calculator">Mulch Calculator</option>
@@ -216,6 +217,7 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="ovulation-calculator">Ovulation Calculator</option>
         <option value="paint-coverage-calculator">Paint Coverage Calculator</option>
         <option value="painting-cost-estimator">Painting Cost Estimator</option>
+        <option value="password-generator">Free Password Generator</option>
         <option value="paver-estimator">Paver Estimator</option>
         <option value="paycheck-calculator">Paycheck Calculator</option>
         <option value="payment-fee-calculator">Payment Fee Calculator</option>
@@ -232,8 +234,10 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="rafter-length-calculator">Rafter Length Calculator</option>
         <option value="random-number-generator">Random Number Generator</option>
         <option value="rebar-estimator">Rebar Estimator</option>
+        <option value="refinance-calculator">Mortgage Refinance Calculator</option>
         <option value="rent-affordability-calculator">Rent Affordability Calculator</option>
         <option value="rent-vs-buy-calculator">Rent vs Buy Calculator</option>
+        <option value="rental-property-analyzer">Free Rental Property Analyzer</option>
         <option value="repair-vs-replace-calculator">Repair vs Replace Calculator</option>
         <option value="retaining-wall-estimator">Retaining Wall Estimator</option>
         <option value="retirement-calculator">Retirement Calculator</option>
@@ -246,6 +250,7 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="sand-estimator">Sand Estimator</option>
         <option value="savings-goal-calculator">Savings Goal Calculator</option>
         <option value="scientific-calculator">Scientific Calculator</option>
+        <option value="self-employment-tax-calculator">Self-Employment Tax Calculator</option>
         <option value="severance-pay-calculator">Severance Pay Calculator</option>
         <option value="shed-cost-estimator">Shed Cost Estimator</option>
         <option value="siding-cost-estimator">Siding Cost Estimator</option>
@@ -262,26 +267,29 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
         <option value="stone-estimator">Stone Estimator</option>
         <option value="student-loan-calculator">Student Loan Calculator</option>
         <option value="tank-volume-estimator">Tank Volume Estimator</option>
+        <option value="tax-return-estimator">Tax Return Estimator</option>
         <option value="test-grade-calculator">Test Grade Calculator</option>
         <option value="tiktok-earnings-calculator">TikTok Earnings Calculator</option>
         <option value="tile-calculator">Tile Calculator</option>
         <option value="time-card-calculator">Time Card Calculator</option>
         <option value="time-duration-calculator">Time Duration Calculator</option>
+        <option value="tip-calculator">Free Tip Calculator</option>
         <option value="topsoil-estimator">Topsoil Estimator</option>
         <option value="tree-removal-cost-estimator">Tree Removal Cost Estimator</option>
         <option value="trim-molding-estimator">Trim & Molding Estimator</option>
         <option value="trip-cost-estimator">Trip Cost Estimator</option>
         <option value="trump-accounts-calculator">Trump Accounts Calculator</option>
         <option value="unit-price-calculator">Unit Price Calculator</option>
-        <option value="wainscoting-calculator">Wainscoting Calculator</option>
         <option value="voltage-drop-calculator">Voltage Drop & Wire Size Calculator</option>
+        <option value="wainscoting-calculator">Wainscoting Calculator</option>
         <option value="wallpaper-estimator">Wallpaper Estimator</option>
         <option value="water-bill-estimator">Water Bill Estimator</option>
         <option value="water-heater-cost-estimator">Water Heater Cost Estimator</option>
-        <option value="wedding-budget-calculator">Wedding Budget Calculator</option>
         <option value="water-heater-sizing-calculator">Water Heater Sizing Calculator</option>
+        <option value="wedding-budget-calculator">Wedding Budget Calculator</option>
         <option value="wedding-cost-estimator">Wedding Cost Estimator</option>
         <option value="window-replacement-cost-estimator">Window Replacement Cost Estimator</option>
+        <option value="word-counter">Free Word Counter</option>
         <option value="youtube-earnings-calculator">YouTube Earnings Calculator</option>
       </select></div>
       <div class="field"><label for="nnEmbedWidth">Width</label><select id="nnEmbedWidth"><option value="100%">100% — fills its container</option><option value="720">720px</option><option value="480">480px</option></select></div>
