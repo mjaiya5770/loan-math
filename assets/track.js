@@ -170,3 +170,81 @@ if ('serviceWorker' in navigator) {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();
 })();
+
+/* Footer feedback form (appended 2026-12-13) — injected into every page's
+   footer via track.js. Delivers through the fleet's FormSubmit route to
+   autoboostteam@gmail.com with subject "[Feedback] <domain>".
+   Skips embeds/iframes (third-party contexts) by the same guards as the
+   universal search bar. */
+(function () {
+  if (window.top !== window.self) return;
+  if (/[?&]embed=1/.test(location.search)) return;
+  if (document.documentElement.className.indexOf('nn-embed') >= 0) return;
+  function build() {
+    if (document.getElementById('fbWrap')) return;
+    var footer = document.querySelector('footer.site-footer') || document.querySelector('footer');
+    if (!footer) return;
+    var css = '.fb-wrap{max-width:728px;margin:16px auto 6px;padding:14px 16px;border:1px solid rgba(255,255,255,.25);border-radius:12px;text-align:left}'
+      + '.fb-toggle{background:transparent;border:0;color:inherit;font:inherit;font-weight:600;cursor:pointer;padding:4px 0;min-height:44px}'
+      + '.fb-form label{display:block;margin:10px 0 4px;font-size:.92rem}'
+      + '.fb-form input,.fb-form textarea{width:100%;box-sizing:border-box;padding:10px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.25);background:rgba(255,255,255,.94);color:#14201c;font-size:16px}'
+      + '.fb-send{margin-top:12px;min-height:44px;padding:10px 22px;border:0;border-radius:999px;background:var(--amber,#f5a623);color:#14201c;font-weight:700;cursor:pointer}'
+      + '.fb-note{margin:10px 0 0;font-size:.92rem}';
+    var style = document.createElement('style');
+    style.textContent = css;
+    document.head.appendChild(style);
+    var wrap = document.createElement('div');
+    wrap.className = 'fb-wrap';
+    wrap.id = 'fbWrap';
+    wrap.innerHTML = '<button class="fb-toggle" type="button" aria-expanded="false">💬 Send feedback</button>'
+      + '<form class="fb-form" hidden novalidate>'
+      + '<label for="fbEmail">Email (optional)</label>'
+      + '<input id="fbEmail" type="email" name="email" autocomplete="email" placeholder="you@example.com">'
+      + '<label for="fbMsg">Your feedback</label>'
+      + '<textarea id="fbMsg" name="message" rows="4" required placeholder="What worked, what didn\'t, what\'s missing…"></textarea>'
+      + '<button class="fb-send" type="submit">Send feedback</button>'
+      + '<p class="fb-note" role="status" aria-live="polite"></p>'
+      + '</form>';
+    footer.appendChild(wrap);
+    var toggle = wrap.querySelector('.fb-toggle');
+    var form = wrap.querySelector('.fb-form');
+    var note = wrap.querySelector('.fb-note');
+    toggle.addEventListener('click', function () {
+      var open = form.hidden;
+      form.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      if (open) { var t = wrap.querySelector('#fbMsg'); if (t) t.focus(); }
+    });
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var msg = wrap.querySelector('#fbMsg').value.trim();
+      if (!msg) { note.textContent = 'Please write a line or two first.'; return; }
+      var email = wrap.querySelector('#fbEmail').value.trim();
+      note.textContent = 'Sending…';
+      fetch('https://formsubmit.co/ajax/autoboostteam@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          email: email || 'not provided',
+          message: msg,
+          page: location.href,
+          _subject: '[Feedback] ' + location.hostname,
+          _template: 'table'
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('send failed');
+        form.hidden = true;
+        toggle.setAttribute('aria-expanded', 'false');
+        note.textContent = '';
+        var thanks = document.createElement('p');
+        thanks.className = 'fb-note';
+        thanks.textContent = 'Thanks — your feedback was sent. We read every note.';
+        wrap.appendChild(thanks);
+      }).catch(function () {
+        note.textContent = 'That did not send — please email autoboostteam@gmail.com instead.';
+      });
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+  else build();
+})();
