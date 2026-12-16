@@ -243,3 +243,23 @@ if ('serviceWorker' in navigator) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+/* EMBED-CTA (Dec 16): on owned tool pages, offer the free embed. */
+(function () {
+  try {
+    var m = location.pathname.match(/\/tools\/([a-z0-9\-]+)\.html$/);
+    if (!m) return;
+    var OWNED = ["adsense-calculator", "affiliate-earnings-calculator", "amortization-calculator", "apr-calculator", "capital-gains-tax-calculator", "cpc-calculator", "cpm-calculator", "income-tax-calculator", "lease-break-calculator", "self-employment-tax-calculator", "tax-return-estimator"];
+    if (OWNED.indexOf(m[1]) === -1) return;
+    if (document.querySelector('.nn-embed-cta')) return;
+    var main = document.querySelector('main') || document.body;
+    var div = document.createElement('div');
+    div.className = 'card nn-embed-cta';
+    div.innerHTML = '<h2>Put this calculator on your own site</h2>' +
+      '<p>Free to embed — your visitors calculate without leaving your page. ' +
+      'Pick the size, copy one snippet, done.</p>' +
+      '<p><a class="btn" href="../embed.html#' + m[1] + '">Get this calculator for your site &rarr;</a></p>';
+    var faq = main.querySelector('.card.faq');
+    if (faq) main.insertBefore(div, faq); else main.appendChild(div);
+  } catch (e) { /* never break the page */ }
+})();

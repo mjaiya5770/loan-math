@@ -79,11 +79,25 @@
   var WATCHDOG_MS = 30000;    /* house promo only if the seat still has no iframe by now */
   var OBSERVE_MS = 60000;     /* keep watching for a late fill until now */
 
-  function houseHTML() {
+  function houseHTML0() {
     var deep = /\/(tools|guides)\//.test(location.pathname);
     return '<a class="nn-house" href="' + (deep ? '../' : '') + 'calculators.html">' +
       '<strong>Loan Math — how lenders actually compute it</strong><span>Amortization, interest &amp; APR mechanics, explained. No signup, ever →</span></a>';
   }
+
+  /* PROMO-ROTATION (Dec 16): the house floor rotates between the site promo
+     and this site's product offers, chosen deterministically per page so
+     every page is stable and both get catalogue-wide coverage. */
+  function houseHTML() {
+    var deep = /\/(tools|guides)\//.test(location.pathname);
+    var promos = [houseHTML0()];
+    promos.push('<a class="nn-house" href="' + (deep ? '../' : '') + 'api.html">' +
+      '<strong>These calculators, as an API</strong><span>Free developer key in seconds — 200 calls a month, no card. Pro from $5/mo \u2192</span></a>');
+    
+    var h = 0; for (var i = 0; i < location.pathname.length; i++) h = (h * 31 + location.pathname.charCodeAt(i)) >>> 0;
+    return promos[h % promos.length];
+  }
+
 
   /* NN-MODAL-FIX (Nov 14, 2026): start a seat's house-floor watchdog NOW, at
      enqueue time, not when its serialized queue job finally runs. Page seats
