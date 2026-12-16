@@ -35,8 +35,38 @@ if(!(window.__NATIVE_SHELL__===true||/FleetShell\/[0-9]/.test(navigator.userAgen
 <li><code>GET /tools/&lt;slug&gt;</code> — one tool, e.g. <code>/tools/loan-calculator</code></li>
 </ul>
 <p>Example: <code>curl -H "X-API-Key: YOUR_KEY" "https://api.aisearcher.net/mc-dir-api/v1/loanmath.website/search?q=loan"</code></p>
+
+<div class="card">
+<h2>Loan Math Directory API - at a glance</h2>
+<ul>
+<li><strong>What it is:</strong> programmatic access to the Loan Math calculator directory - 196 calculators with names, descriptions and canonical URLs, kept in sync with the live site.</li>
+<li><strong>Base URL:</strong> <code>https://api.aisearcher.net/mc-dir-api/v1/loanmath.website</code> - authenticate with an <code>X-API-Key</code> header.</li>
+<li><strong>Free tier:</strong> 200 calls/month, self-serve key issued instantly below.</li>
+<li><strong>Pro:</strong> $5/month or $50/year - 20,000 calls/month, commercial use included.</li>
+<li><strong>Key facts:</strong> keys are stored hashed, quotas reset monthly, and a key can be revoked on request.</li>
+</ul>
+</div>
 <h2>Plans</h2>
-<p><strong>Free key</strong> — 200 calls/month. Request one through the contact page; keys are issued by email.</p>
+<p><strong>Free key</strong> — 200 calls/month. Get one instantly: enter your email and your key appears here, shown once.</p>
+<form id="nnFreeKey" style="margin:10px 0 4px">
+<input type="email" id="nnFreeKeyEmail" required placeholder="you@example.com" autocomplete="email" style="padding:11px 14px;border-radius:10px;border:1px solid #cbd5e1;font-size:1rem;min-width:min(280px,80vw)">
+<button type="submit" style="padding:11px 20px;border-radius:10px;border:0;background:#0d5c56;color:#fff;font-weight:700;cursor:pointer">Get my free key</button>
+<p id="nnFreeKeyOut" style="margin-top:8px"></p>
+</form>
+<script>
+document.getElementById('nnFreeKey').addEventListener('submit', async function (e) {
+  e.preventDefault();
+  var out = document.getElementById('nnFreeKeyOut');
+  out.textContent = 'Issuing your key...';
+  try {
+    var r = await fetch('https://api.aisearcher.net/mc-dir-api/v1/keys/free', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({email: document.getElementById('nnFreeKeyEmail').value})});
+    var j = await r.json();
+    if (r.status === 201) { out.innerHTML = 'Your free key - save it now, it is shown only once: <code>' + j.key + '</code>'; }
+    else if (r.status === 409) { out.textContent = 'A free key was already issued for this email and is shown only once. If you lost it, ask for a reissue through the contact page.'; }
+    else { out.textContent = 'Something went wrong - check the email address and try again.'; }
+  } catch (err) { out.textContent = 'Network error - please try again.'; }
+});
+</script>
 <p><strong>Pro key</strong> — 20,000 calls/month, commercial use included. $5/month or $50/year (two months free).</p>
 <p><a href="https://buy.stripe.com/3cIfZi4X20AQdscg9XdUY0x" style="display:inline-block;padding:12px 22px;border-radius:10px;background:#635bff;color:#fff;text-decoration:none;font-weight:700;margin-right:10px">Go Pro — $5/month</a><a href="https://buy.stripe.com/9B63cwexC83i9bW0aZdUY0y" style="display:inline-block;padding:12px 22px;border-radius:10px;border:2px solid #635bff;color:#635bff;text-decoration:none;font-weight:700">Go Pro — $50/year</a></p>
 <p style="font-size:.9em;opacity:.75">Your Pro key is emailed after checkout. Keys are stored hashed, quotas reset monthly, and a key can be revoked and reissued on request.</p>
