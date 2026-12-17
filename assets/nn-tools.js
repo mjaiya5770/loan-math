@@ -1060,6 +1060,8 @@
     var res = card.querySelector('#results, .results');
     if (!res) return;
     if (res.querySelector('.inv-editor, .inv-preview, .keypad') || card.querySelector('.keypad')) return;
+    var mb = card.querySelector('.mode-btn');
+    if (mb) { var top = mb; while (top.parentElement && top.parentElement !== card) top = top.parentElement; if (top && top.parentElement === card && !top.querySelector('input, select, textarea')) return; } /* NN-WZ guard 2026-12-17: button-row mode switchers must stay visible — wizardizing hides the row and strands the other modes (date-calculator). */
     var steps = [], utils = [], calcBtn = null, node = card.firstElementChild, guard = 0;
     while (node && node !== res && guard++ < 80) {
       var nx = node.nextElementSibling;

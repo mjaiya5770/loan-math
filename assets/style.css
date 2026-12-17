@@ -2269,3 +2269,92 @@ h1 { font-size: clamp(1.8rem, 5vw, 3rem); }
 @media (max-width: 480px) {
   .hero-eyebrow { font-size: 0.66rem; letter-spacing: 0.03em; }
 }
+
+/* ==== Fleet polish layer v1 (2026-12-17, Sonnet-led, curated against the base system) ====
+   Append-only finish layer. Token-driven: every color derives from the site's own
+   --teal/--amber/--offwhite palette, so each site keeps its identity. Deliberately
+   does NOT restyle .card surfaces, heading sizes, or prose margins — the glass theme
+   owns those. Safe under version skew: old HTML + this CSS and new HTML + old CSS
+   both render correctly; every rule degrades to the base where unsupported. */
+:root {
+  --nn-line: color-mix(in srgb, var(--teal-darker) 14%, var(--offwhite));
+  --nn-line-strong: color-mix(in srgb, var(--teal-darker) 28%, var(--offwhite));
+  --nn-tint: color-mix(in srgb, var(--teal) 7%, var(--offwhite));
+  --nn-muted: color-mix(in srgb, var(--teal-darker) 68%, var(--offwhite));
+  --nn-ring: color-mix(in srgb, var(--teal) 35%, transparent);
+  --nn-ease: 160ms ease-out;
+}
+::selection { background: color-mix(in srgb, var(--teal) 30%, var(--offwhite)); color: var(--teal-darker); }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 4.5rem; }
+body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+input, select, textarea { accent-color: var(--teal); }
+img, svg, video { max-width: 100%; }
+main h1, main h2, main h3, main h4 { line-height: 1.2; text-wrap: balance; }
+main p, main li { line-height: 1.65; text-wrap: pretty; }
+main :is(small, figcaption, .muted) { color: var(--nn-muted); }
+main hr { border: 0; border-top: 1px solid var(--nn-line); margin: 2rem 0; }
+main a:not(.btn):not(.tool-card):not(.nn-use-cta):not(.nn-embed-cta):not(.nn-house) {
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-underline-offset: .18em;
+  transition: color var(--nn-ease), text-decoration-color var(--nn-ease);
+}
+main a:not(.btn):not(.tool-card):not(.nn-use-cta):not(.nn-embed-cta):not(.nn-house):hover {
+  text-decoration-color: currentColor;
+}
+.site-header { box-shadow: 0 1px 0 var(--nn-line), 0 1px 2px color-mix(in srgb, var(--teal-darker) 10%, transparent); }
+.breadcrumb { font-size: .875rem; line-height: 1.5; }
+.nn-answer {
+  background: var(--nn-tint);
+  border: 1px solid var(--nn-line);
+  border-left: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: .9rem 1rem;
+}
+.nn-answer > :first-child { margin-top: 0; }
+.nn-answer > :last-child { margin-bottom: 0; }
+.nn-use-cta, .nn-embed-cta { transition: box-shadow var(--nn-ease), border-color var(--nn-ease); }
+.faq summary { cursor: pointer; transition: color var(--nn-ease); }
+.faq summary:hover { color: var(--teal-dark, var(--teal)); }
+.card :is(input:not([type=checkbox], [type=radio], [type=range], [type=submit], [type=button]), select, textarea) {
+  box-sizing: border-box;
+  max-width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--nn-line-strong);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--teal-darker) 6%, transparent);
+  transition: border-color var(--nn-ease), box-shadow var(--nn-ease);
+}
+.card textarea { resize: vertical; line-height: 1.5; }
+.card :is(input, select, textarea):hover:not(:disabled) { border-color: var(--teal); }
+.card :is(input, select, textarea):focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--nn-ring);
+  outline: 2px solid transparent;
+  outline-offset: 0;
+}
+.card :is(input, select, textarea)::placeholder { color: var(--nn-muted); opacity: .75; }
+.card :is(input, select, textarea):disabled { opacity: .6; cursor: not-allowed; }
+.card :is(input, select, textarea)[aria-invalid="true"] { border-color: var(--amber); }
+.btn {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--nn-ease), border-color var(--nn-ease), color var(--nn-ease), box-shadow var(--nn-ease), transform 80ms ease-out;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; transform: none; }
+main table { font-variant-numeric: tabular-nums; }
+main :is(th, td) { border-bottom: 1px solid var(--nn-line); }
+main thead th, main th[scope="col"] { background: var(--nn-tint); color: var(--teal-darker); border-bottom: 2px solid var(--nn-line-strong); }
+main tbody tr { transition: background-color var(--nn-ease); }
+main tbody tr:hover { background: var(--nn-tint); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+  .btn:active { transform: none; }
+}
+@media print {
+  .site-header, .breadcrumb, .nn-use-cta, .nn-embed-cta { display: none !important; }
+  * { box-shadow: none !important; text-shadow: none !important; transition: none !important; }
+  .card, .nn-answer, main table, main tr { break-inside: avoid; }
+  main h1, main h2, main h3 { break-after: avoid; }
+  main thead { display: table-header-group; }
+}
