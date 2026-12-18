@@ -1,4 +1,4 @@
-{"rewrites":[{"source":"/partnerships","destination":"/partnerships.html"}],
+{
   "cleanUrls": false,
   "trailingSlash": false,
   "redirects": [
@@ -10,23 +10,13 @@
           "value": "www.loanmath.website"
         }
       ],
-      "destination": "https://loanmath.website/:path",
+      "destination": "https://loancalculations.site/:path",
       "permanent": true
-    }
-  ],
-  "headers": [
+    },
     {
-      "source": "/(.*)",
-      "headers": [
-        {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        }
-      ]
+      "source": "/:path(.*)",
+      "destination": "https://loancalculations.site/:path",
+      "permanent": true
     }
   ]
 }
