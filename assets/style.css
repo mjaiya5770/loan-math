@@ -1870,7 +1870,7 @@ html.nn-embed .results{padding:16px 18px}
 html.nn-embed .results .big{font-size:2.1rem}
 @media (max-width:720px){
   html.nn-embed .nn-calc-card{padding:14px 12px 10px;border-radius:14px}
-  html.nn-embed .nn-calc-card .row:has(>.field:nth-child(2)):not(:has(>.field:nth-child(3))){display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  html.nn-embed .nn-calc-card .row:has(>.field:nth-child(2)):not(:has(>.field:nth-child(3))){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
   html.nn-embed .nn-calc-card input,html.nn-embed .nn-calc-card select,html.nn-embed .nn-calc-card textarea{padding:8px 10px;font-size:14.5px}
   html.nn-embed .nn-calc-card .btn{padding:9px 15px;font-size:.92rem}
   html.nn-embed .nn-calc-card .mode-btn{padding:6px 10px;font-size:.8rem}
@@ -2358,3 +2358,7 @@ main tbody tr:hover { background: var(--nn-tint); }
   main h1, main h2, main h3 { break-after: avoid; }
   main thead { display: table-header-group; }
 }
+
+/* MC-MINORS 2026-12-17: embed two-column rows must shrink, not overflow (date fields at phone width) */
+html.nn-embed .nn-calc-card .row>.field{min-width:0}
+html.nn-embed .nn-calc-card .row>.field :is(input,select,textarea){min-width:0}

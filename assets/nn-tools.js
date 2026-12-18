@@ -663,7 +663,7 @@
      calculate button and recalcs debounced as the user types. */
   var nnSuppressModalOnce = false;
   var nnStale = { active: false, snap: null, line: null, region: null, btn: null, btnLabel: null, strip: null };
-  var nnStripState = { regionVisible: true, kb: false, focusField: false };
+  var nnStripState = { regionVisible: true, btnVisible: false, kb: false, focusField: false };
 
   function nnResultRegion() {
     return document.querySelector('.results') || document.querySelector('.stat-grid');
@@ -710,7 +710,7 @@
   function nnStripVisibility() {
     var strip = nnStale.strip;
     if (!strip) return;
-    strip.hidden = nnStripState.regionVisible || nnStripState.kb || nnStripState.focusField || !nnResultShown();
+    strip.hidden = nnStripState.regionVisible || nnStripState.btnVisible || nnStripState.kb || nnStripState.focusField || !nnResultShown(); /* MC-MINORS 2026-12-17: never cover the Calculate button */
   }
   function nnSetStale(on) {
     if (nnStale.active === on) { if (on) nnStripSync(); return; }
@@ -815,6 +815,13 @@
           nnStripVisibility();
         }, { threshold: 0.05 });
         io.observe(region);
+        if (nnStale.btn) {
+          var bio = new IntersectionObserver(function (entries) {
+            nnStripState.btnVisible = !!(entries[0] && entries[0].isIntersecting);
+            nnStripVisibility();
+          }, { threshold: 0.05 });
+          bio.observe(nnStale.btn);
+        }
       }
       document.addEventListener('focusin', function (e) {
         if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName || '')) nnStripState.focusField = true;
